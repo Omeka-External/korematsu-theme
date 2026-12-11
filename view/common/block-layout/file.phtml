@@ -35,7 +35,7 @@ $hyperlink = $this->plugin('hyperlink');
         if ($showTitleOption === 'item_title') {
             $title = $item->link($item->displayTitle());
         } elseif ($showTitleOption === 'file_name') {
-            $title = $media->displayTitle();
+            $title = $this->escapeHtml($media->displayTitle());
         }
         $caption = $attachment->caption();
         ?>

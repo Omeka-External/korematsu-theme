@@ -25,9 +25,9 @@ $valueLang = $filterLocale ? [$lang, ''] : null;
 			$title = '';
 						
 			if ($this->showTitleOption == 'item_title') {
-				$title = $item->displayTitle(null, $valueLang);
+				$title = $this->escapeHtml($item->displayTitle(null, $valueLang));
 			} elseif ($this->showTitleOption == 'file_name') {			
-				$title = $media ? $media->displayTitle(null, $valueLang) : $item->displayTitle(null, $valueLang);
+				$title = $this->escapeHtml($media ? $media->displayTitle(null, $valueLang) : $item->displayTitle(null, $valueLang));
 			}
 			
 			if ($this->showTitleOption == 'no_title' && $this->showCaption == 'false') {
